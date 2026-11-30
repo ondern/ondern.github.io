@@ -47,7 +47,7 @@
   "cred.sort.provider": "Aussteller (A bis Z)",
   "cred.type.certification": "Zertifizierung",
   "cred.type.badge": "Digitales Abzeichen",
-  "cred.type.learning": "Schulung und Lernaktivität",
+  "cred.type.learning": "Schulung",
   "cred.loading": "Nachweise werden geladen …",
   "cred.error": "Die Liste der Nachweise konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
   "cred.emptyData": "Es wurden noch keine Nachweise hinzugefügt. Der Betreiber der Website veröffentlicht hier geprüfte Nachweise.",

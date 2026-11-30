@@ -1,4 +1,4 @@
-﻿import { t } from './i18n.js';
+import { t } from './i18n.js';
 import { formatDate } from './ui.js';
 
 const TYPES = ['certification', 'badge', 'learning'];

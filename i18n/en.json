@@ -47,7 +47,7 @@
   "cred.sort.provider": "Issuer (A to Z)",
   "cred.type.certification": "Certification",
   "cred.type.badge": "Digital badge",
-  "cred.type.learning": "Training and learning activity",
+  "cred.type.learning": "Training",
   "cred.loading": "Loading credentials…",
   "cred.error": "The credential list could not be loaded. Please try again later.",
   "cred.emptyData": "No credentials have been added yet. The owner will publish reviewed credentials here.",

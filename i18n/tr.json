@@ -47,7 +47,7 @@
   "cred.sort.provider": "Veren kuruluş (A'dan Z'ye)",
   "cred.type.certification": "Sertifika",
   "cred.type.badge": "Dijital rozet",
-  "cred.type.learning": "Eğitim ve öğrenme etkinliği",
+  "cred.type.learning": "Eğitim",
   "cred.loading": "Sertifikalar yükleniyor…",
   "cred.error": "Sertifika listesi yüklenemedi. Lütfen daha sonra tekrar deneyin.",
   "cred.emptyData": "Henüz sertifika eklenmedi. Site sahibi incelenmiş sertifikaları burada yayımlayacak.",
