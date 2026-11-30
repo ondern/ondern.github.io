@@ -317,6 +317,7 @@ export function initContact() {
       state.confirmEmail = values.email;
       form.reset();
       clearTimeout(draftTimer);
+      clearTimeout(expiryTimer);
       dropDraft();
       clearFieldErrors();
       state.submitted = false;
@@ -333,7 +334,13 @@ export function initContact() {
 
   // Draft: restore on load, save (debounced) on input and when the page is hidden.
   let draftTimer = null;
-  const saveDraft = () => { if (!state.sending) writeDraft(Object.fromEntries(DRAFT_FIELDS.map((f) => [f, $(FIELD_IDS[f]).value]))); };
+  let expiryTimer = null; // an open tab also loses the draft after DRAFT_TTL_MS without a reload
+  const saveDraft = () => {
+    if (state.sending) return;
+    writeDraft(Object.fromEntries(DRAFT_FIELDS.map((f) => [f, $(FIELD_IDS[f]).value])));
+    clearTimeout(expiryTimer);
+    expiryTimer = setTimeout(dropDraft, DRAFT_TTL_MS);
+  };
   const restored = readDraft();
   if (restored) {
     let any = false;
