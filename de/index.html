@@ -87,6 +87,7 @@
           <p class="eyebrow" data-i18n="hero.eyebrow">Persönliches Portfolio</p>
           <h1 id="hero-title" class="display">Önder Nuray</h1>
           <p class="hero-role" data-i18n="hero.role">IT-Support-Engineer</p>
+          <p class="print-contact" id="print-contact" hidden></p>
           <p class="lead" data-i18n="hero.lead">Ich entwickle mich in Python, Linux und AWS weiter und setze mit KI-gestützten Tools eigene Projekte um. Hier teile ich meine praktischen Arbeiten, Erfahrungen und technischen Notizen.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact" data-i18n="hero.ctaContact">Kontakt aufnehmen</a>
@@ -319,7 +320,7 @@
         </div>
         <form id="contact-form" class="card form" novalidate aria-describedby="form-privacy">
           <noscript><p class="banner" role="note"><span lang="en">JavaScript is required to send a message.</span> <span lang="de">Zum Senden einer Nachricht ist JavaScript erforderlich.</span> <span lang="tr">Mesaj göndermek için JavaScript gereklidir.</span></p></noscript>
-          <p id="form-privacy" class="banner" role="note" data-i18n="contact.privacy" data-i18n-links>Ihre Nachricht wird über den Bot-Schutz von <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class="provider-link" data-provider="cloudflare">Cloudflare</a> sowie die E-Mail-Dienste <a href="https://resend.com/" target="_blank" rel="noopener" class="provider-link" data-provider="resend">Resend</a> und <a href="https://www.zoho.com" target="_blank" rel="noopener" class="provider-link" data-provider="zoho">Zoho</a> verarbeitet. Bitte teilen Sie keine sensiblen personenbezogenen Daten mit.</p>
+          <p id="form-privacy" class="banner" role="note" data-i18n="contact.privacy" data-i18n-links>Ihre Nachricht wird über den Bot-Schutz von <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class="provider-link" data-provider="cloudflare">Cloudflare</a> sowie die E-⁠Mail-Dienste <a href="https://resend.com/" target="_blank" rel="noopener" class="provider-link" data-provider="resend">Resend</a> und <a href="https://www.zoho.com" target="_blank" rel="noopener" class="provider-link" data-provider="zoho">Zoho</a> verarbeitet. Bitte teilen Sie keine sensiblen personenbezogenen Daten mit.</p>
           <fieldset class="form-fields">
             <div class="field">
               <label for="cf-name" data-i18n="contact.name">Name</label>
@@ -327,9 +328,9 @@
               <p class="field-error" id="cf-name-error"></p>
             </div>
             <div class="field">
-              <label for="cf-email" data-i18n="contact.email">E-Mail-Adresse</label>
+              <label for="cf-email" data-i18n="contact.email">E-⁠Mail-Adresse</label>
               <input id="cf-email" name="email" class="control" type="email" autocomplete="email" maxlength="254" aria-required="true" aria-describedby="cf-email-hint">
-              <p class="field-hint" id="cf-email-hint" data-i18n="contact.emailHint">Damit Sie Ihre Nachricht senden können, wird ein Bestätigungslink an Ihre E-Mail-Adresse gesendet. Ihre Nachricht wird übermittelt, sobald Sie den Link öffnen und Ihre E-Mail-Adresse bestätigen. Wenn Sie Ihre E-Mail-Adresse nicht innerhalb von 15 Minuten bestätigen, wird Ihre Nachricht vorübergehend gespeichert und nach Ablauf dieser Frist automatisch gelöscht.</p>
+              <p class="field-hint" id="cf-email-hint" data-i18n="contact.emailHint">Damit Sie Ihre Nachricht senden können, wird ein Bestätigungslink an Ihre E-⁠Mail-Adresse gesendet. Ihre Nachricht wird übermittelt, sobald Sie den Link öffnen und Ihre E-⁠Mail-Adresse bestätigen. Wenn Sie Ihre E-⁠Mail-Adresse nicht innerhalb von 15 Minuten bestätigen, wird Ihre Nachricht vorübergehend gespeichert und nach Ablauf dieser Frist automatisch gelöscht.</p>
               <p class="field-error" id="cf-email-error"></p>
             </div>
             <div class="field">
@@ -363,9 +364,20 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <details class="print-opts" id="print-opts">
+        <summary data-i18n="print.title">Optionen für den Lebenslauf-Druck</summary>
+        <p class="meta" data-i18n="print.intro">Sie können dem gedruckten Lebenslauf Kontaktdaten hinzufügen. Die Angaben bleiben nur in diesem Browser-Tab, werden nirgendwohin gesendet und auf der Website nicht angezeigt. Ohne Eingaben bleibt der Ausdruck unverändert.</p>
+        <div class="print-fields">
+          <div class="field"><label for="po-phone" data-i18n="print.phone">Telefon</label><input id="po-phone" class="control" type="tel" autocomplete="off" maxlength="40" data-print-field="phone"></div>
+          <div class="field"><label for="po-email" data-i18n="print.email">E-⁠Mail-Adresse</label><input id="po-email" class="control" type="email" autocomplete="off" maxlength="254" data-print-field="email"></div>
+          <div class="field"><label for="po-location" data-i18n="print.location">Wohnort (Stadt, Land)</label><input id="po-location" class="control" type="text" autocomplete="off" maxlength="80" data-print-field="location"></div>
+          <div class="field"><label for="po-extra" data-i18n="print.extra">Zusatzzeile (z. B. Nationalität, Arbeitserlaubnis)</label><input id="po-extra" class="control" type="text" autocomplete="off" maxlength="120" data-print-field="extra"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="po-print" data-i18n="print.button">Drucken oder als PDF speichern</button>
+      </details>
       <p data-i18n="footer.rights" data-year>© Önder Nuray. Alle Rechte vorbehalten.</p>
-            <p class="meta footer-notice" data-i18n="footer.notice" data-i18n-links>Diese Website ist mein persönlicher Online-Lebenslauf und mein Portfolio. Sie verwendet keine Benutzerkonten, keine Besucheranalyse und keine Werbedienste. Über das Kontaktformular übermittelte Nachrichten werden mithilfe von <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class="provider-link" data-provider="cloudflare">Cloudflare</a> zum Schutz vor Bots sowie mithilfe von <a href="https://resend.com/" target="_blank" rel="noopener" class="provider-link" data-provider="resend">Resend</a> und <a href="https://www.zoho.com" target="_blank" rel="noopener" class="provider-link" data-provider="zoho">Zoho</a> für den E-Mail-Versand verarbeitet. Bitte geben Sie in Ihren Nachrichten keine sensiblen personenbezogenen Daten an.</p>
-            <p class="meta footer-notice" data-i18n="footer.notice2" data-i18n-links>Ihre Nachricht und Ihre E-Mail-Adresse dürfen ausschließlich zur Beantwortung Ihrer Anfrage verwendet werden. Sie können so lange gespeichert werden, wie es für diesen Zweck erforderlich ist. Wenn Sie die Löschung Ihrer Daten beantragen möchten, kontaktieren Sie mich bitte über das Kontaktformular.</p>
+            <p class="meta footer-notice" data-i18n="footer.notice" data-i18n-links>Diese Website ist mein persönlicher Online-Lebenslauf und mein Portfolio. Sie verwendet keine Benutzerkonten, keine Besucheranalyse und keine Werbedienste. Über das Kontaktformular übermittelte Nachrichten werden mithilfe von <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class="provider-link" data-provider="cloudflare">Cloudflare</a> zum Schutz vor Bots sowie mithilfe von <a href="https://resend.com/" target="_blank" rel="noopener" class="provider-link" data-provider="resend">Resend</a> und <a href="https://www.zoho.com" target="_blank" rel="noopener" class="provider-link" data-provider="zoho">Zoho</a> für den E-⁠Mail-Versand verarbeitet. Bitte geben Sie in Ihren Nachrichten keine sensiblen personenbezogenen Daten an.</p>
+            <p class="meta footer-notice" data-i18n="footer.notice2" data-i18n-links>Ihre Nachricht und Ihre E-⁠Mail-Adresse dürfen ausschließlich zur Beantwortung Ihrer Anfrage verwendet werden. Sie können so lange gespeichert werden, wie es für diesen Zweck erforderlich ist. Wenn Sie die Löschung Ihrer Daten beantragen möchten, kontaktieren Sie mich bitte über das Kontaktformular.</p>
             <p class="meta footer-notice" data-i18n="footer.notice3" data-i18n-links>Ihre Sprach- und Designeinstellungen werden in Ihrem Browser gespeichert. Ein nicht gesendeter Entwurf des Kontaktformulars wird nur im aktuell geöffneten Browser-Tab gespeichert und beim Schließen des Tabs, nach 30 Minuten oder nach dem Absenden der Nachricht gelöscht.</p>
             <p class="meta footer-notice" data-i18n="footer.notice4" data-i18n-links>Die Website wird auf <a href="https://pages.github.com/" target="_blank" rel="noopener" class="provider-link" data-provider="github-pages">GitHub Pages</a> gehostet. Im Rahmen des Hosting-Dienstes können technische Anfragedaten verarbeitet werden. Externe Links führen zu den Websites der jeweiligen Anbieter.</p>
       <p class="meta justify" data-i18n="footer.attribution">Zertifizierungsnamen und Abbildungen von Zertifikatsabzeichen sind Eigentum der jeweiligen Organisationen.</p>
