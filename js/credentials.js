@@ -21,7 +21,7 @@ function el(tag, props = {}, ...children) {
 
 // Decorative badge or institution logo shown left of the title; the title text already names the credential.
 function iconFor(item, size) {
-  const src = isLocalAsset(item.icon) ? item.icon : (isHttps(item.imageUrl) ? item.imageUrl : '');
+  const src = isLocalAsset(item.icon) ? '/' + item.icon : (isHttps(item.imageUrl) ? item.imageUrl : ''); // root-absolute: /de/ and /tr/ pages must not resolve it against their own folder
   if (!src) return null;
   return el('img', { className: 'cred-icon', src, alt: '', loading: 'lazy', width: size, height: size });
 }
@@ -75,7 +75,7 @@ function showDetail(item) {
   const di = item.documentImage;
   if (di && isLocalAsset(di.src)) {
     parts.push(el('figure', { className: 'doc-figure' },
-      el('img', { src: di.src, width: di.width, height: di.height, loading: 'lazy', alt: t('cred.imageAlt', { name: item.title }) })));
+      el('img', { src: '/' + di.src, width: di.width, height: di.height, loading: 'lazy', alt: t('cred.imageAlt', { name: item.title }) })));
   }
   body.replaceChildren(...parts);
   const dlg = $('cred-dialog');

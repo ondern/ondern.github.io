@@ -322,7 +322,7 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
 }
 @media (max-width: 56rem) {
   .hero-role { text-align: left; hyphens: manual; } /* short 2-line tagline: justify opens huge gaps */
-  .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } /* minmax(0, ...): a wide child (Turnstile widget) must not stretch the column past the screen */
   .hero-visual { max-width: 14rem; justify-self: start; }
 }
 @media (max-width: 30rem) {

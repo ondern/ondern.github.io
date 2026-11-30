@@ -175,7 +175,7 @@ export function initContact() {
       action: 'contact', // the Worker rejects tokens issued for any other action
       language: getLang(),
       theme: 'auto',
-      size: 'flexible',
+      size: slot.clientWidth > 0 && slot.clientWidth < 300 ? 'compact' : 'flexible', // the flexible widget needs 300 px; on narrow phones it would push the page sideways
       appearance: 'always',
       callback: gotToken,
       'refresh-expired': 'auto', // an expired token is renewed by the widget; the typed text is never touched
