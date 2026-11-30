@@ -364,5 +364,5 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
   .channels a.icon-link::after { content: attr(href); font-size: 10pt; word-break: break-all; }
   .site-footer { border-top: 1px solid #999; padding-block: var(--sp-3); }
 }
-.cred-print-only { display: none; }
+.grid > li.cred-print-only { display: none; } /* out-ranks .grid > li */
 @media print { .cred-print-only { display: list-item !important; } }
