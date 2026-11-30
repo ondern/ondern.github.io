@@ -1,7 +1,7 @@
 # Security policy
 
-This repository contains the source of [nuray.io](https://nuray.io), a personal portfolio site, and the
-Cloudflare Worker behind its contact form (`api.nuray.io`).
+This repository contains the published source of [nuray.io](https://nuray.io), a personal portfolio site.
+The Cloudflare Worker behind its contact form (`api.nuray.io`) is maintained in a separate private repository.
 
 ## Supported versions
 
@@ -13,7 +13,7 @@ In scope:
 
 - `https://nuray.io` and `https://www.nuray.io` (static site on GitHub Pages)
 - `https://api.nuray.io` (contact-form API: `/contact`, `/contact/verify`, `/contact/resend`)
-- The code in this repository
+- The code in this repository and the Worker behind pi.nuray.io (reports about the Worker are welcome here too)
 
 Out of scope:
 
