@@ -1,7 +1,7 @@
 // Public, non-secret configuration.
 export const GITHUB_USER = 'ondern';
 // Repositories hidden from the "Recent GitHub activity" list (display only; this does not change repository visibility).
-export const GITHUB_EXCLUDE = ['ondern.github.io'];
+export const GITHUB_EXCLUDE = ['ondern.github.io', 'nuray-io-dev'];
 
 // Contact form: public values only. The Worker keeps every secret.
 const PRODUCTION_CONTACT_API_URL = 'https://api.nuray.io/contact';
