@@ -87,6 +87,7 @@
           <p class="eyebrow" data-i18n="hero.eyebrow">Kişisel portföy</p>
           <h1 id="hero-title" class="display">Önder Nuray</h1>
           <p class="hero-role" data-i18n="hero.role">BT Destek Mühendisi</p>
+          <p class="print-contact" id="print-contact" hidden></p>
           <p class="lead" data-i18n="hero.lead">Python, Linux ve AWS alanlarında kendimi geliştiriyor; yapay zekâ destekli araçlarla projeler üretiyorum. Uygulamalı çalışmalarımı, deneyimlerimi ve teknik notlarımı burada paylaşıyorum.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#contact" data-i18n="hero.ctaContact">İletişime geç</a>
@@ -363,6 +364,17 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <details class="print-opts" id="print-opts">
+        <summary data-i18n="print.title">CV yazdırma seçenekleri</summary>
+        <p class="meta" data-i18n="print.intro">Yazdırılan CV’ye iletişim bilgileri ekleyebilirsiniz. Bilgiler yalnızca bu tarayıcı sekmesinde kalır, hiçbir yere gönderilmez ve sitede görüntülenmez. Boş bırakırsanız çıktı değişmez.</p>
+        <div class="print-fields">
+          <div class="field"><label for="po-phone" data-i18n="print.phone">Telefon</label><input id="po-phone" class="control" type="tel" autocomplete="off" maxlength="40" data-print-field="phone"></div>
+          <div class="field"><label for="po-email" data-i18n="print.email">E-⁠posta adresi</label><input id="po-email" class="control" type="email" autocomplete="off" maxlength="254" data-print-field="email"></div>
+          <div class="field"><label for="po-location" data-i18n="print.location">Konum (şehir, ülke)</label><input id="po-location" class="control" type="text" autocomplete="off" maxlength="80" data-print-field="location"></div>
+          <div class="field"><label for="po-extra" data-i18n="print.extra">Ek satır (örn. uyruk, çalışma izni)</label><input id="po-extra" class="control" type="text" autocomplete="off" maxlength="120" data-print-field="extra"></div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="po-print" data-i18n="print.button">Yazdır veya PDF olarak kaydet</button>
+      </details>
       <p data-i18n="footer.rights" data-year>© Önder Nuray. Tüm hakları saklıdır.</p>
             <p class="meta footer-notice" data-i18n="footer.notice" data-i18n-links>Bu site, kişisel çevrim içi özgeçmişim ve portföyümdür. Kullanıcı hesabı, ziyaretçi analitiği veya reklam hizmetleri kullanmamaktadır. İletişim formu aracılığıyla gönderilen mesajlar, botlara karşı koruma için <a href="https://www.cloudflare.com/" target="_blank" rel="noopener" class="provider-link" data-provider="cloudflare">Cloudflare</a>; e-⁠posta gönderimi için <a href="https://resend.com/" target="_blank" rel="noopener" class="provider-link" data-provider="resend">Resend</a> ve <a href="https://www.zoho.com" target="_blank" rel="noopener" class="provider-link" data-provider="zoho">Zoho</a> hizmetleri kullanılarak işlenir. Lütfen mesajlarınızda hassas kişisel bilgilerinizi paylaşmayın.</p>
             <p class="meta footer-notice" data-i18n="footer.notice2" data-i18n-links>Mesajınız ve e-⁠posta adresiniz yalnızca talebinize yanıt vermek amacıyla kullanılabilir. Bu amaç için gerekli olduğu sürece saklanabilir. Verilerinizin silinmesini talep etmek için iletişim formu üzerinden benimle iletişime geçebilirsiniz.</p>
