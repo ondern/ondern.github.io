@@ -387,7 +387,7 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   main a { color: #0b3d91; text-decoration: underline; }
   /* Link addresses are not printed (they stay clickable in the PDF); the contact section prints its own addresses below. */
   h3.justify[data-i18n="about.heading"] { text-align: left !important; max-width: none; margin-inline: 0; }
-  .status, .cred-card .tag, a.provider-link::before, #act-list, #act-intro, #projects h3[data-i18n="act.title"], #projects p:has(> a[data-i18n="act.profile"]) { display: none !important; }
+  .status, .cred-card .tag, a.provider-link::before, #act-list, #act-intro, #projects h3[data-i18n="act.title"], #projects p[data-i18n="act.profile"] { display: none !important; }
   .channels a.icon-link { display: inline-flex; align-items: center; gap: .5rem; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: #000; }
   .channels a.icon-link::after { content: attr(href); font-size: 10pt; word-break: break-all; }
   .site-footer { border-top: 1px solid #999; padding-block: var(--sp-3); }
