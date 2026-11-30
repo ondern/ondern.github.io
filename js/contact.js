@@ -49,6 +49,26 @@ function withTimeout(promise, ms) {
   });
 }
 
+// Unsent text survives a crash, a lost connection, a failed security check and a page change (e.g. de/ <-> tr/) in this tab only:
+// sessionStorage (never localStorage, never cookies, never sent anywhere), deleted after DRAFT_TTL_MS and after a successful send.
+const DRAFT_KEY = 'contactDraft';
+const DRAFT_TTL_MS = 30 * 60 * 1000;
+const DRAFT_FIELDS = ['name', 'email', 'subject', 'message'];
+function readDraft() {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+    if (!d || typeof d.t !== 'number' || Date.now() - d.t > DRAFT_TTL_MS || Date.now() < d.t || typeof d.v !== 'object' || !d.v) { sessionStorage.removeItem(DRAFT_KEY); return null; }
+    return d.v;
+  } catch (e) { return null; /* storage unavailable or damaged */ }
+}
+function writeDraft(v) {
+  try {
+    if (DRAFT_FIELDS.every((f) => !v[f])) sessionStorage.removeItem(DRAFT_KEY);
+    else sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), v }));
+  } catch (e) { /* storage full or blocked: the form still works without a draft */ }
+}
+function dropDraft() { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ } }
+
 export function initContact() {
   const form = document.getElementById('contact-form');
   if (!form) return;
@@ -158,7 +178,8 @@ export function initContact() {
       size: 'flexible',
       appearance: 'always',
       callback: gotToken,
-      'expired-callback': () => { state.token = ''; },
+      'refresh-expired': 'auto', // an expired token is renewed by the widget; the typed text is never touched
+      'expired-callback': () => { state.token = ''; if (!state.sending) setTsMsg('contact.captchaExpired', 'info'); },
       'timeout-callback': () => { state.token = ''; },
       'error-callback': () => {
         state.token = '';
@@ -295,6 +316,8 @@ export function initContact() {
     if (res.ok && data?.ok) {
       state.confirmEmail = values.email;
       form.reset();
+      clearTimeout(draftTimer);
+      dropDraft();
       clearFieldErrors();
       state.submitted = false;
       state.startedAt = Date.now();
@@ -308,6 +331,20 @@ export function initContact() {
     setStatus(SERVER_ERRORS[data?.code] || 'contact.err.server');
   }
 
+  // Draft: restore on load, save (debounced) on input and when the page is hidden.
+  let draftTimer = null;
+  const saveDraft = () => { if (!state.sending) writeDraft(Object.fromEntries(DRAFT_FIELDS.map((f) => [f, $(FIELD_IDS[f]).value]))); };
+  const restored = readDraft();
+  if (restored) {
+    let any = false;
+    DRAFT_FIELDS.forEach((f) => {
+      const v = typeof restored[f] === 'string' ? restored[f].slice(0, f === 'message' ? LIMITS.messageMax : LIMITS[f]) : '';
+      if (v && !$(FIELD_IDS[f]).value) { $(FIELD_IDS[f]).value = v; any = true; }
+    });
+    if (any) setStatus('contact.draftRestored', 'info');
+  }
+  form.addEventListener('input', () => { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); });
+  window.addEventListener('pagehide', () => { if (draftTimer) { clearTimeout(draftTimer); saveDraft(); } });
   form.addEventListener('submit', onSubmit);
   resendBtn.addEventListener('click', onResend);
   const fieldOf = (el) => FIELDS.find((f) => FIELD_IDS[f] === el.id);
@@ -341,7 +378,7 @@ export function initContact() {
     FIELDS.forEach((f) => { if (state.errors[f]) $(`cf-${f}-error`).textContent = t(state.errors[f]); });
     if (state.tsKey) tsMsg.textContent = t(state.tsKey);
     submit.textContent = t(submit.dataset.i18n);
-    if (state.widgetId !== null && window.turnstile && !state.sending) {
+    if (state.widgetId !== null && window.turnstile && !state.sending) { // field values are untouched: only the widget is redrawn in the new language
       window.turnstile.remove(state.widgetId);
       state.widgetId = null;
       state.token = '';
