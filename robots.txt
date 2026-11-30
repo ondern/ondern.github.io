@@ -1,5 +1,18 @@
+# Search engines and ordinary visitors are welcome.
 User-agent: *
 Allow: /
+
+# AI model-training crawlers are not (search and user-triggered bots such as Googlebot, Bingbot, OAI-SearchBot are unaffected).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: cohere-ai
+Disallow: /
 
 # The sitemap is served by the Worker with "X-Robots-Tag: noindex" so the XML file itself is not listed in search results.
 Sitemap: https://api.nuray.io/sitemap.xml
