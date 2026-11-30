@@ -60,7 +60,6 @@ function showDetail(item) {
   rows.forEach(([k, v]) => dl.append(el('dt', { textContent: k }), el('dd', { textContent: v })));
   const parts = [el('h3', { id: 'cred-dialog-title', tabIndex: -1, textContent: item.title }), dl];
   if (item.notes) parts.push(el('p', { textContent: item.notes }));
-  if (item.noteKey === 'completion') parts.push(el('p', { className: 'meta', textContent: t('cred.note.completion') }));
   if (isHttps(item.credentialUrl)) {
     parts.push(el('p', {}, el('a', { href: item.credentialUrl, target: '_blank', rel: 'noopener', textContent: t('cred.verify') })));
   }
@@ -68,8 +67,7 @@ function showDetail(item) {
   const di = item.documentImage;
   if (di && isLocalAsset(di.src)) {
     parts.push(el('figure', { className: 'doc-figure' },
-      el('img', { src: di.src, width: di.width, height: di.height, loading: 'lazy', alt: t('cred.imageAlt', { name: item.title }) }),
-      el('figcaption', { className: 'meta', textContent: t('cred.imageNote') })));
+      el('img', { src: di.src, width: di.width, height: di.height, loading: 'lazy', alt: t('cred.imageAlt', { name: item.title }) })));
   }
   body.replaceChildren(...parts);
   const dlg = $('cred-dialog');
