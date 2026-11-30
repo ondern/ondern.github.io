@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nuray.io/sitemap.xml
+# The sitemap is served by the Worker with "X-Robots-Tag: noindex" so the XML file itself is not listed in search results.
+Sitemap: https://api.nuray.io/sitemap.xml
