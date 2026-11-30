@@ -284,6 +284,8 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github.svg"); border-radius: 50%; } /* dark mark for the light theme */
+:root[data-theme="dark"] a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github-light.svg"); } /* white mark for the dark theme */
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
