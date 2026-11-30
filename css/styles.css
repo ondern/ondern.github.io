@@ -336,6 +336,10 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
 .back-to-top:hover { background: color-mix(in srgb, var(--accent) 92%, var(--accent-contrast)); }
 @media (forced-colors: active) { .back-to-top { border: 1px solid CanvasText; } }
 /* Print / save as PDF: a plain light CV without navigation, forms and controls ---------------------- */
+/* Phones (up to 30rem): a justified column of 30 to 40 characters stretches word gaps to three or four times the normal width (measured at 320 to 430 px in EN, DE, TR), so running text is left-aligned. Hyphenation stays on where the block already used it, so the right edge stays tidy. Tablet (above 30rem) keeps justified text; the 404 page stays centred. */
+@media (max-width: 30rem) {
+  :is(main p:not(.notfound-page .card p), .site-footer p, .footer-notice, .dialog p, .field-hint, .form-status) { text-align: left !important; text-justify: auto; }
+}
 @media print {
   @page { margin: 14mm; }
   :root, :root[data-theme="dark"] {
