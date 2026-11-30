@@ -86,8 +86,10 @@ main p { max-width: 50ch; } /* about 65-75 characters per line: ch is the width 
 /* Duolingo note: desktop keeps its natural line length; tablet and mobile justify with controlled hyphenation. */
 .meta.justify[data-i18n="lang.note"] { max-width: none; text-align: left; hyphens: manual; }
 @media (max-width: 62rem) { .meta.justify[data-i18n="lang.note"] { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
-/* Short one- to three-line blocks (contact intro, experience/education intros, footer attribution): justify opens wide word gaps on narrow screens (iPhone SE and similar), so tablet and mobile keep them left-aligned with natural wrapping; desktop is unchanged. */
-@media (max-width: 62rem) { p[data-i18n="contact.intro"], p[data-i18n="exp.intro"], p[data-i18n="edu.intro"], p.meta.justify[data-i18n="footer.attribution"] { text-align: left; hyphens: manual; overflow-wrap: break-word; } }
+/* The contact column (intro, privacy banner, e-mail hint) is narrow on every screen size, including iPad landscape and small desktop windows, where justify opened wide word gaps and split "E-posta"; it stays left-aligned at all widths. */
+p[data-i18n="contact.intro"], p[data-i18n="contact.privacy"], p.field-hint { text-align: left; }
+/* Short one- to three-line blocks (experience/education intros, footer attribution): justify opens wide word gaps on narrow screens (iPhone SE and similar), so tablet and mobile keep them left-aligned with natural wrapping; desktop is unchanged. */
+@media (max-width: 62rem) { p[data-i18n="exp.intro"], p[data-i18n="edu.intro"], p.meta.justify[data-i18n="footer.attribution"] { text-align: left; hyphens: manual; overflow-wrap: break-word; } }
 /* About heading ("IT Support & Infrastructure ..."): desktop unchanged; tablet and mobile centre it with natural wrapping, no justify, and a font size that scales with the viewport. Same rules for tr/en/de. */
 @media (max-width: 62rem) { h3.justify[data-i18n="about.heading"] { text-align: center; text-justify: auto; hyphens: manual; max-width: none; margin-inline: auto; font-size: clamp(1.05rem, .85rem + 1.6vw, 1.5rem); line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; word-break: normal; } }
 /* Pull requests and recent activity descriptions: desktop keeps its natural width; tablet and mobile justify with controlled hyphenation. */
@@ -115,7 +117,7 @@ a, button, summary, input, select, textarea, [role="button"] { touch-action: man
 .sub-title { margin-top: var(--sp-7); }
 
 /* Header -------------------------------------------------------------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--border); }
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--border); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: var(--header-h); padding-block: .25rem; } /* wraps to two rows only when text is enlarged */
 .brand { white-space: nowrap; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.1rem; margin-right: auto; }
 .primary-nav ul { display: flex; gap: var(--sp-1); }
