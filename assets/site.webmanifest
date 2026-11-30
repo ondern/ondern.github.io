@@ -1,21 +1,43 @@
 {
-  "name": "Önder Nuray",
-  "short_name": "Önder Nuray",
+  "id": "/",
+  "name": "\u00d6nder Nuray",
+  "short_name": "\u00d6nder Nuray",
+  "description": "Personal portfolio of \u00d6nder Nuray: IT support engineering, Python, Linux, AWS and AI-assisted development.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
   "background_color": "#071636",
   "theme_color": "#f7f9fc",
+  "categories": [
+    "portfolio",
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "purpose": "any",
+      "type": "image/png",
       "sizes": "192x192",
-      "type": "image/png"
+      "src": "icon-192.png"
     },
     {
-      "src": "icon-512.png",
+      "purpose": "any",
+      "type": "image/png",
       "sizes": "512x512",
-      "type": "image/png"
+      "src": "icon-512.png"
+    },
+    {
+      "purpose": "maskable",
+      "type": "image/png",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png"
     }
   ]
 }
