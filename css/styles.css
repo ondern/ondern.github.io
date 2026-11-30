@@ -259,9 +259,8 @@ textarea.control { resize: vertical; }
 .form-status:empty { display: none; }
 .form-status[data-kind="error"] { color: var(--danger); }
 .form-status[data-kind="success"] { color: var(--success); }
-/* Green success notice (contact form and confirmation page): left-aligned with balanced line ends on phones (a 15-25 character column gaps badly when justified, measured up to 27 px per gap at 600 px); justified with hyphenation only on tablets (48-62rem); desktop stays left-aligned. Hyphenation follows <html lang>. */
-.form-status[data-kind="success"] { text-wrap: pretty; overflow-wrap: break-word; }
-@media (min-width: 48rem) and (max-width: 62rem) { .form-status[data-kind="success"] { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
+/* Green success notice (contact form and confirmation page): tablet and mobile justify with controlled hyphenation; desktop stays left-aligned. Hyphenation follows <html lang>. */
+@media (max-width: 62rem) { .form-status[data-kind="success"] { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
 .control[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
 .site-footer { border-top: 1px solid var(--border); padding-block: var(--sp-6); padding-bottom: calc(var(--sp-6) + 3.5rem + env(safe-area-inset-bottom)); background: var(--bg-alt); } /* room for the floating back-to-top button */
 .footer-inner { display: grid; gap: var(--sp-3); }
@@ -345,13 +344,6 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
 @media (max-width: 30rem) {
   :is(main p:not(.notfound-page .card p), .site-footer p, .footer-notice, .dialog p, .field-hint, .form-status) { text-align: left !important; text-justify: auto; }
 }
-/* Optional print details (footer, screen only) and the print-only contact line under the hero role. */
-.print-opts { border-top: 1px solid var(--border); padding-top: var(--sp-3); }
-.print-opts summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; }
-.print-opts .meta { max-width: 60ch; }
-.print-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 var(--sp-4); margin-block: var(--sp-3) var(--sp-2); }
-.print-opts[open] .btn { margin-top: var(--sp-2); }
-.print-contact { display: none; }
 @media print {
   @page { margin: 14mm; }
   :root, :root[data-theme="dark"] {
@@ -372,14 +364,6 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
   .reveal > .lead, h2 + p, h3 + .meta, h3 + p, #pr-intro { break-after: avoid; }
   .section .container > .reveal:has(> h2), h3:has(+ ul), h3:has(+ .meta + ul) { break-after: avoid; }
   p { orphans: 3; widows: 3; }
-  /* CV layout: the long sections start on a fresh page under their own heading; every heading stays with the content that follows it. */
-  #experience, #skills, #credentials { break-before: page; }
-  #contact, #contact .contact-grid > .reveal, .channels { break-inside: avoid; } /* heading, intro and profile links stay together */
-  h2, h3, h4 { break-after: avoid; break-inside: avoid; }
-  main h2 { color: var(--accent); border-bottom: 1.2pt solid var(--accent); padding-bottom: 2pt; margin-bottom: var(--sp-3); }
-  .hero-role { margin-bottom: var(--sp-2); }
-  .print-opts { display: none !important; }
-  .print-contact:not([hidden]) { display: block; margin: 0 0 var(--sp-3); font-size: 10pt; color: #222; }
   .activity li { display: block; }
   .activity li > * { display: block; }
   .card, li { break-inside: avoid; }
