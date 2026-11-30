@@ -210,7 +210,14 @@ textarea.control { resize: vertical; }
 .cred-card { cursor: pointer; font: inherit; color: inherit; width: 100%; transition: transform .3s var(--ease), box-shadow .25s, border-color .2s; }
 .cred-card:hover { border-color: var(--border-strong); }
 @media (hover: hover) and (pointer: fine) { .cred-card:hover { transform: translateY(-3px); } }
-.cred-card img { width: 4.5rem; height: 4.5rem; object-fit: contain; }
+/* Badge / institution logo left of the title. Always on a white plate so dark artwork (e.g. Cisco) stays visible in dark mode and the logo colours stay true in light mode. */
+.cred-icon { flex: none; width: 3.5rem; height: 3.5rem; object-fit: contain; padding: .25rem; background: #fff; border: 1px solid var(--border-strong); border-radius: var(--r-sm); }
+.cred-card.has-icon { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--sp-3); row-gap: var(--sp-2); align-content: start; align-items: start; }
+.cred-card.has-icon > * { grid-column: 2; }
+.cred-card.has-icon > .cred-icon { grid-column: 1; grid-row: 1 / span 3; }
+.cred-card.has-icon > .tag { justify-self: start; margin-bottom: 0; }
+.cred-dialog-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.cred-dialog-head h3 { margin: 0; min-width: 0; }
 .cred-card h3, .proj-card h3 { margin: 0; font-size: 1.05rem; }
 .proj-foot { margin-top: auto; padding-top: var(--sp-2); display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 .proj-foot p { margin: 0; }
@@ -277,6 +284,8 @@ a.provider-link[data-provider="duolingo"]::before { background-image: url("../as
 a.provider-link[data-provider="zoho"]::before { background-image: url("../assets/icons/providers/zoho.png"); background-color: #fff; background-size: 84%; box-shadow: 0 0 0 1px rgb(0 0 0 / .16); } /* transparent logo: white tile for both themes */
 a.provider-link[data-provider="github-pages"]::before { background-image: url("../assets/icons/providers/github-pages.png"); border-radius: 50%; box-shadow: 0 0 0 1px rgb(128 128 128 / .45); } /* round icon: keep it round and visible on both light and dark backgrounds */
 :root[data-theme="dark"] a.provider-link[data-provider="github-pages"]::before { background-color: #fff; box-shadow: 0 0 0 2px #fff; } /* dark icon on a dark page: white disc and ring set it apart */
+a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github.svg"); border-radius: 50%; } /* dark mark for the light theme */
+:root[data-theme="dark"] a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github-light.svg"); } /* white mark for the dark theme */
 @media (forced-colors: active) { a.provider-link::before { display: none; } } /* background images are not shown there; do not leave a gap */
 
 /* Motion: reveal only when JS has enabled it --------------------------- */
@@ -284,8 +293,6 @@ a.provider-link[data-provider="github-pages"]::before { background-image: url(".
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github.svg"); border-radius: 50%; } /* dark mark for the light theme */
-:root[data-theme="dark"] a.provider-link[data-provider="github"]::before { background-image: url("../assets/icons/providers/github-light.svg"); } /* white mark for the dark theme */
   *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }

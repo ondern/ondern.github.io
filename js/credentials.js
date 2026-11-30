@@ -1,4 +1,4 @@
-import { t } from './i18n.js';
+﻿import { t } from './i18n.js';
 import { formatDate } from './ui.js';
 
 const TYPES = ['certification', 'badge', 'learning'];
@@ -19,6 +19,12 @@ function el(tag, props = {}, ...children) {
   return n;
 }
 
+// Decorative badge or institution logo shown left of the title; the title text already names the credential.
+function iconFor(item, size) {
+  const src = isLocalAsset(item.icon) ? item.icon : (isHttps(item.imageUrl) ? item.imageUrl : '');
+  if (!src) return null;
+  return el('img', { className: 'cred-icon', src, alt: '', loading: 'lazy', width: size, height: size });
+}
 function matches(item) {
   if (state.provider && item.issuer !== state.provider) return false;
   if (state.type && item.type !== state.type) return false;
@@ -58,7 +64,9 @@ function showDetail(item) {
   if (item.source) rows.push([t('cred.source'), item.source]);
   const dl = el('dl');
   rows.forEach(([k, v]) => dl.append(el('dt', { textContent: k }), el('dd', { textContent: v })));
-  const parts = [el('h3', { id: 'cred-dialog-title', tabIndex: -1, textContent: item.title }), dl];
+  const title = el('h3', { id: 'cred-dialog-title', tabIndex: -1, textContent: item.title });
+  const icon = iconFor(item, 56);
+  const parts = [icon ? el('div', { className: 'cred-dialog-head' }, icon, title) : title, dl];
   if (item.notes) parts.push(el('p', { textContent: item.notes }));
   if (isHttps(item.credentialUrl)) {
     parts.push(el('p', {}, el('a', { href: item.credentialUrl, target: '_blank', rel: 'noopener', textContent: t('cred.verify') })));
@@ -97,10 +105,8 @@ function render() {
   grid.replaceChildren(...all.map((item) => {
     const btn = el('button', { type: 'button', className: 'card cred-card' });
     btn.setAttribute('aria-label', t('cred.open', { name: item.title }));
-    if (isHttps(item.imageUrl)) {
-      const img = el('img', { src: item.imageUrl, alt: '', loading: 'lazy', width: 72, height: 72 });
-      btn.append(img);
-    }
+    const icon = iconFor(item, 72);
+    if (icon) { btn.classList.add('has-icon'); btn.append(icon); }
     btn.append(el('span', { className: 'tag', textContent: t(`cred.type.${item.type}`) }),
       el('h3', { textContent: item.title }),
       el('span', { className: 'meta', textContent: [item.issuer, item.issuedOn && formatDate(item.issuedOn), isExpired(item) && t('cred.expiredOn', { date: formatDate(item.expiresOn) })].filter(Boolean).join(' · ') }));
