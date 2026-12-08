@@ -10,3 +10,4 @@ playwright-report/
 tests/.private-denylist.txt
 .dev.vars
 .wrangler/
+.agents/
