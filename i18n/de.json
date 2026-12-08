@@ -197,7 +197,7 @@
   "pr.intro": "Beiträge, die ich bei anderen Projekten eingereicht habe (gespeicherter Stand vom {date}).",
   "pr.open": "Offen",
   "pr.merged": "Zusammengeführt",
-  "contact.emailHint": "Damit Sie Ihre Nachricht senden können, wird ein Bestätigungslink an Ihre E-\u2060Mail-Adresse gesendet. Ihre Nachricht wird übermittelt, sobald Sie den Link öffnen und Ihre E-\u2060Mail-Adresse bestätigen. Wenn Sie Ihre E-\u2060Mail-Adresse nicht innerhalb von 15 Minuten bestätigen, wird Ihre Nachricht vorübergehend gespeichert und nach Ablauf dieser Frist automatisch gelöscht.",
+  "contact.emailHint": "Damit Sie Ihre Nachricht absenden können, wird Ihnen ein Bestätigungslink an Ihre E-\u2060Mail-Adresse gesendet. Ihre Nachricht wird übermittelt, sobald Sie den Link öffnen und Ihre E-\u2060Mail-Adresse bestätigen. Der Bestätigungslink ist nur einmal verwendbar und 15 Minuten lang gültig. Wenn Sie Ihre E-\u2060Mail-Adresse nicht innerhalb dieses Zeitraums bestätigen, wird Ihre Nachricht vorübergehend gespeichert und nach Ablauf der 15 Minuten automatisch gelöscht.",
   "contact.resend": "Neuen Link senden",
   "contact.resendDone": "Ein neuer Bestätigungslink wurde an {email} gesendet. Der vorherige Link funktioniert nicht mehr. Der neue ist 15 Minuten gültig.",
   "contact.err.addressLimit": "Für diese Adresse wurden zu viele Bestätigungs-E-\u2060Mails angefordert. Bitte versuchen Sie es morgen erneut.",

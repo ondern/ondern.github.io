@@ -197,7 +197,7 @@
   "pr.intro": "Diğer projelere gönderdiğim katkılar ({date} tarihli kayıtlı veriler).",
   "pr.open": "Açık",
   "pr.merged": "Birleştirildi",
-  "contact.emailHint": "Mesajınızı gönderebilmeniz için e-\u2060posta adresinize bir doğrulama bağlantısı gönderilecektir. Mesajınız, bağlantıyı açıp onayladıktan sonra iletilecektir. E-\u2060posta adresinizi 15 dakika içinde doğrulamazsanız mesajınız geçici olarak saklanır ve süre sonunda otomatik olarak silinir.",
+  "contact.emailHint": "Mesajınızı gönderebilmeniz için e-\u2060posta adresinize bir doğrulama bağlantısı gönderilecektir. Mesajınız, bağlantıyı açıp onayladıktan sonra iletilecektir. Doğrulama bağlantısı tek kullanımlıktır ve 15 dakika boyunca geçerlidir. Bu süre içinde e-\u2060posta adresinizi doğrulamazsanız mesajınız geçici olarak saklanacak ve 15 dakika sonunda otomatik olarak silinecektir.",
   "contact.resend": "Yeni bağlantı gönder",
   "contact.resendDone": "{email} adresine yeni bir doğrulama bağlantısı gönderildi. Önceki bağlantı artık çalışmaz. Yeni bağlantı 15 dakika geçerlidir.",
   "contact.err.addressLimit": "Bu adres için çok fazla doğrulama e-\u2060postası istendi. Lütfen yarın tekrar deneyin.",
