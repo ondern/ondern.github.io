@@ -55,7 +55,7 @@ GitHub Pages cannot set HTTP headers or rate-limit requests. Implemented: a CSP 
 
 ## Known limitations
 
-- Language variants use `?lang=` on one URL and are rendered by JavaScript. The canonical URL is the base page and no `hreflang` links are published, so search engines will mainly index the English page.
+- Each language has its own crawlable URL (`/`, `/de/`, `/tr/`) with its own canonical and `hreflang` links (`x-default` is `/`), also listed in the sitemap. The `?lang=` switch on the base page is rendered by JavaScript and is not a separate URL for search engines. Dynamic lists (credentials, projects) are still filled by JavaScript on every page.
 - There is no legal or privacy page. A short footer notice (three languages) states what the site does and does not do; whether this suffices for your situation is a question for local legal advice.
 - Tested in Chromium (Edge) only. Firefox, WebKit/Safari, physical devices and screen readers are untested.
 
