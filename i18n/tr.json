@@ -206,7 +206,7 @@
   "contact.err.resendLimit": "Bu mesaj için daha fazla bağlantı gönderilemez. Lütfen formu daha sonra yeniden gönderin.",
   "verify.pageTitle": "E-\u2060posta adresinizi doğrulayın | Önder Nuray",
   "verify.title": "E-\u2060posta adresinizi doğrulayın",
-  "verify.intro": "E-\u2060posta adresinizi doğrulamak ve mesajınızı göndermek için aşağıdaki düğmeye tıklayın. Doğrulama bağlantısı tek kullanımlıktır ve 15 dakika boyunca geçerlidir. E-\u2060posta adresinizi bu süre içinde doğrulamazsanız mesajınız geçici olarak saklanacak ve 15 dakika sonunda otomatik olarak silinecektir.",
+  "verify.intro": "E-\u2060posta adresinizi doğrulamak ve mesajınızı göndermek için lütfen aşağıdaki düğmeye tıklayın. Doğrulama bağlantısı tek kullanımlıktır ve 15 dakika boyunca geçerlidir. Bu süre içinde e-\u2060posta adresinizi doğrulamazsanız mesajınız geçici olarak saklanacak ve 15 dakika sonunda otomatik olarak silinecektir.",
   "verify.button": "E-\u2060posta adresini doğrula ve mesajı gönder",
   "verify.working": "Gönderiliyor…",
   "verify.doneTitle": "E-\u2060posta adresiniz doğrulandı.",
