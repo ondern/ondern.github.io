@@ -8,3 +8,6 @@ exclude:
   - README.md
   - worker
   - tools
+# Jekyll skips dot-folders by default; /.well-known/security.txt must be published.
+include:
+  - .well-known

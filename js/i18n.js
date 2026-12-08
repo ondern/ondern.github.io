@@ -11,6 +11,7 @@ export const getLang = () => current;
 // Provider names that become links inside elements marked with data-i18n-links.
 const PROVIDER_LINKS = {
   Duolingo: 'https://www.duolingo.com/profile/nryndr?via=share_profile_qr',
+  'Cloudflare Web Analytics': 'https://www.cloudflare.com/web-analytics/',
   Cloudflare: 'https://www.cloudflare.com/',
   Resend: 'https://resend.com/',
   Zoho: 'https://www.zoho.com',

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="meta.title">Önder Nuray | IT Support Engineer</title>
   <meta name="description" content="Personal portfolio of Önder Nuray: IT support engineering, Python, Linux, AWS and AI-assisted development.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.nuray.io; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.nuray.io https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; form-action 'none'; base-uri 'self'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://nuray.io/">
@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="Önder Nuray | IT Support Engineer">
   <meta name="twitter:description" content="Personal portfolio of Önder Nuray: IT support engineering, Python, Linux, AWS and AI-assisted development.">
   <meta name="twitter:image" content="https://nuray.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nuray.io/#website","url":"https://nuray.io/","name":"Önder Nuray","inLanguage":["en","de","tr"],"publisher":{"@id":"https://nuray.io/#person"}},{"@type":"Person","@id":"https://nuray.io/#person","name":"Önder Nuray","jobTitle":"IT Support Engineer","url":"https://nuray.io/","image":"https://nuray.io/assets/img/portrait-640.webp","sameAs":["https://github.com/ondern","https://www.linkedin.com/in/ondernuray/","https://www.credly.com/users/ondernuray/badges/credly"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nuray.io/#website","url":"https://nuray.io/","name":"Önder Nuray","inLanguage":["en","de","tr"],"publisher":{"@id":"https://nuray.io/#person"}},{"@type":"Person","@id":"https://nuray.io/#person","name":"Önder Nuray","alternateName":"Onder Nuray","jobTitle":"IT Support Engineer","url":"https://nuray.io/","image":"https://nuray.io/assets/img/portrait-640.webp","sameAs":["https://github.com/ondern","https://www.linkedin.com/in/ondernuray/","https://www.credly.com/users/ondernuray/badges/credly"]}]}</script>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -43,6 +43,16 @@
   <link rel="preload" href="assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="js/theme-init.js"></script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="/js/app.js">
+  <link rel="modulepreload" href="/js/i18n.js">
+  <link rel="modulepreload" href="/js/ui.js">
+  <link rel="modulepreload" href="/js/credentials.js">
+  <link rel="modulepreload" href="/js/github.js">
+  <link rel="modulepreload" href="/js/contact.js">
+  <link rel="modulepreload" href="/js/config.js">
+  <link rel="preload" href="/i18n/en.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="/data/credentials.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="/data/projects.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -83,7 +93,7 @@
   <main id="main">
     <section id="top" class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <p class="eyebrow" data-i18n="hero.eyebrow">Personal portfolio</p>
           <h1 id="hero-title" class="display">Önder Nuray</h1>
           <p class="hero-role" data-i18n="hero.role">IT Support Engineer</p>
@@ -93,14 +103,14 @@
             <a class="btn btn-secondary" href="#projects" data-i18n="hero.ctaWork">Explore my projects</a>
           </div>
           <ul class="social-row">
-            <li><a class="icon-link" href="https://github.com/ondern" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden">GitHub</span></a></li>
+            <li><a class="icon-link" href="https://github.com/ondern" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden" data-i18n="contact.github">GitHub profile</span></a></li>
             <li><a class="icon-link" href="https://www.linkedin.com/in/ondernuray/" rel="me noopener" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="visually-hidden">LinkedIn</span></a></li>
             <li><a class="icon-link" href="https://www.credly.com/users/ondernuray/badges/credly" rel="noopener" target="_blank" title="Credly"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 1.6l9.1 5.25v10.3L12 22.4l-9.1-5.25V6.85z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15 9.6a3.8 3.8 0 1 0 0 4.8"/></svg><span class="visually-hidden">Credly</span></a></li>
           </ul>
         </div>
         <!-- Portrait slot: replace the <svg> below with an <img width height alt> when a photo is approved. -->
-        <figure class="hero-visual reveal" data-slot="portrait">
-          <img class="portrait" src="assets/img/portrait-640.webp" srcset="assets/img/portrait-320.webp 320w, assets/img/portrait-640.webp 640w" sizes="(max-width: 56rem) 14rem, 22rem" width="640" height="640" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.photo" alt="Portrait of Önder Nuray">
+        <figure class="hero-visual" data-slot="portrait">
+          <img class="portrait" src="assets/img/portrait-640.webp" srcset="assets/img/portrait-320.webp 320w, assets/img/portrait-480.webp 480w, assets/img/portrait-640.webp 640w" sizes="(max-width: 56rem) 14rem, 22rem" width="640" height="640" fetchpriority="high" decoding="async" data-i18n-attr="alt:hero.photo" alt="Portrait of Önder Nuray">
         </figure>
       </div>
     </section>
@@ -313,7 +323,7 @@
           <p class="lead" data-i18n="contact.intro">To get in touch, you can use the form or visit my profiles.</p>
           <ul class="channels">
             <li><a class="icon-link" href="https://www.linkedin.com/in/ondernuray/" rel="me noopener" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="visually-hidden" data-i18n="contact.linkedin">LinkedIn</span></a></li>
-            <li><a class="icon-link" href="https://github.com/ondern" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden" data-i18n="contact.github">GitHub</span></a></li>
+            <li><a class="icon-link" href="https://github.com/ondern" rel="me noopener" target="_blank" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="visually-hidden" data-i18n="contact.github">GitHub profile</span></a></li>
             <li><a class="icon-link" href="https://www.credly.com/users/ondernuray/badges/credly" rel="noopener" target="_blank" title="Credly"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 1.6l9.1 5.25v10.3L12 22.4l-9.1-5.25V6.85z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M15 9.6a3.8 3.8 0 1 0 0 4.8"/></svg><span class="visually-hidden">Credly</span></a></li>
           </ul>
         </div>
@@ -364,7 +374,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p data-i18n="footer.rights" data-year>© Önder Nuray. All rights reserved.</p>
-            <p class="meta footer-notice" data-i18n="footer.notice" data-i18n-links>This site is my personal online CV and portfolio. It does not use user accounts, visitor analytics, or advertising services. Messages submitted through the contact form are processed using Cloudflare for bot protection and Resend and Zoho for email delivery. Please do not include sensitive personal information in your messages.</p>
+            <p class="meta footer-notice" data-i18n="footer.notice" data-i18n-links>This website serves as my personal online CV and portfolio. It does not offer user accounts or advertising services. To collect aggregated statistics, such as visitor numbers and geographic distribution by country, I use Cloudflare Web Analytics, a cookie-free analytics service. Visitors are not individually tracked.</p>
+             <p class="meta footer-notice" data-i18n="footer.noticeContact" data-i18n-links>Messages submitted through the contact form are processed using Cloudflare for bot protection and Resend and Zoho for email delivery. To protect your privacy, please do not include sensitive personal information in your messages.</p>
             <p class="meta footer-notice" data-i18n="footer.notice2" data-i18n-links>Your message and email address may be used solely to respond to your inquiry. They may be retained for as long as necessary for this purpose. To request the deletion of your data, please contact me through the contact form.</p>
             <p class="meta footer-notice" data-i18n="footer.notice3" data-i18n-links>Your language and theme preferences are stored in your browser. An unsent contact-form draft is stored only in the current browser tab and is deleted when the tab is closed, after 30 minutes, or when the message is sent.</p>
             <p class="meta footer-notice" data-i18n="footer.notice4" data-i18n-links>The site is hosted on GitHub Pages; technical request data may be processed as part of the hosting service. External links lead to the respective providers’ websites.</p>
@@ -372,5 +383,6 @@
     </div>
   </footer>
   <a class="back-to-top" href="#top" data-i18n-attr="aria-label:footer.top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5.5 5.5 12l1.4 1.4 4.1-4.1V19h2V9.3l4.1 4.1 1.4-1.4z"/></svg></a>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "031e4505b5394ac5902401069b84632b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

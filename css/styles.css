@@ -279,6 +279,8 @@ textarea.control { resize: vertical; }
 a.provider-link { white-space: nowrap; }
 a.provider-link::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: .32em; vertical-align: -.2em; background: center / cover no-repeat; border-radius: .26em; }
 a.provider-link[data-provider="cloudflare"]::before { background-image: url("../assets/icons/providers/cloudflare.png"); }
+a.provider-link[data-provider="cloudflare-web-analytics"]::before { background-image: url("../assets/icons/providers/cloudflare.png"); }
+a.provider-link[data-provider="cloudflare-web-analytics"] { display: inline-block; max-width: 100%; white-space: normal; text-align: left; } /* three words: wraps inside its own box when enlarged text exceeds a phone width, so the icon cannot be left alone at a line end */
 a.provider-link[data-provider="resend"]::before { background-image: url("../assets/icons/providers/resend.png"); }
 a.provider-link[data-provider="duolingo"]::before { background-image: url("../assets/icons/languages/duolingo-score.svg"); }
 a.provider-link[data-provider="zoho"]::before { background-image: url("../assets/icons/providers/zoho.png"); background-color: #fff; background-size: 84%; box-shadow: 0 0 0 1px rgb(0 0 0 / .16); } /* transparent logo: white tile for both themes */
