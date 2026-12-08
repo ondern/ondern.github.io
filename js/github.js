@@ -30,7 +30,9 @@ function projectCard(entry) {
     foot.append(node('p', { className: 'meta' }, document.createTextNode(`${t('proj.forkOf')} `),
       node('a', { href: up.url, target: '_blank', rel: 'noopener', textContent: up.fullName })));
   }
-  foot.append(node('a', { href: repoUrl(entry.name), target: '_blank', rel: 'noopener', textContent: t('proj.view') }));
+  // The repo name is read out by screen readers only, so each card's link has a distinct name (same visible text on every card).
+  foot.append(node('a', { href: repoUrl(entry.name), target: '_blank', rel: 'noopener' }, document.createTextNode(t('proj.view')),
+    node('span', { className: 'visually-hidden', textContent: ` (${entry.name})` })));
   card.append(foot);
   return node('li', {}, card);
 }
