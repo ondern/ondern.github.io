@@ -167,7 +167,7 @@
   "contact.subject": "Betreff (optional)",
   "contact.message": "Nachricht",
   "contact.submit": "Nachricht senden",
-  "contact.privacy": "Ihre Nachricht wird über den Bot-Schutz von Cloudflare sowie die E-\u2060Mail-Dienste Resend und Zoho verarbeitet. Bitte teilen Sie keine sensiblen personenbezogenen Daten mit.",
+  "contact.privacy": "Über das Kontaktformular übermittelte Nachrichten werden mithilfe von Cloudflare zum Schutz vor automatisierten Bot-Anfragen sowie von Resend und Zoho für den E-\u2060Mail-Versand verarbeitet. Bitte geben Sie zum Schutz Ihrer Privatsphäre keine sensiblen personenbezogenen Daten in Ihren Nachrichten an.",
   "contact.sending": "Wird gesendet …",
   "contact.waiting": "Sicherheitsprüfung läuft …",
   "contact.draftRestored": "Ihr nicht gesendeter Entwurf wurde wiederhergestellt. Er wird nur in diesem Browser-Tab gespeichert und nach 30 Minuten oder nach dem Senden der Nachricht gelöscht.",

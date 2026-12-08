@@ -167,7 +167,7 @@
   "contact.subject": "Subject (optional)",
   "contact.message": "Message",
   "contact.submit": "Send message",
-  "contact.privacy": "Your message is processed through Cloudflare bot protection and the Resend and Zoho email services. Please do not share sensitive personal information.",
+  "contact.privacy": "Messages submitted through the contact form are processed using Cloudflare for bot protection and Resend and Zoho for email delivery. To protect your privacy, please do not include sensitive personal information in your messages.",
   "contact.sending": "Sending…",
   "contact.waiting": "Security check in progress…",
   "contact.draftRestored": "Your unsent draft was restored. It is kept only in this browser tab and is deleted after 30 minutes or once the message is sent.",

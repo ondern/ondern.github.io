@@ -167,7 +167,7 @@
   "contact.subject": "Konu (isteğe bağlı)",
   "contact.message": "Mesaj",
   "contact.submit": "Mesajı gönder",
-  "contact.privacy": "Mesajınız, Cloudflare bot koruması ile Resend ve Zoho e-\u2060posta hizmetleri aracılığıyla işlenir. Lütfen hassas kişisel bilgilerinizi paylaşmayın.",
+  "contact.privacy": "İletişim formu aracılığıyla gönderilen mesajlar, botlara karşı koruma sağlamak amacıyla Cloudflare, e-\u2060posta gönderimi için ise Resend ve Zoho hizmetleri kullanılarak işlenmektedir. Gizliliğinizin korunması için lütfen iletişim formu üzerinden hassas kişisel bilgilerinizi paylaşmayın.",
   "contact.sending": "Gönderiliyor…",
   "contact.waiting": "Güvenlik doğrulaması sürüyor…",
   "contact.draftRestored": "Gönderilmemiş taslağınız geri yüklendi. Yalnızca bu tarayıcı sekmesinde tutulur; 30 dakika sonra veya mesaj gönderilince silinir.",
