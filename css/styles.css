@@ -230,6 +230,40 @@ textarea.control { resize: vertical; }
 .dialog dt { font-weight: 600; }
 .dialog dd { margin: 0; }
 .activity li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); justify-content: space-between; }
+/* Issue/PR type badge in front of each activity entry. */
+.activity .badge { flex: none; align-self: center; font-size: .8125rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; background: var(--secondary-container); color: var(--on-secondary-container); }
+/* Status tag (Open, Merged, Closed): the colour pairs are checked by test:contrast; the word itself always carries the meaning. */
+.activity .state { flex: none; align-self: center; font-size: .8125rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; border: 1px solid currentColor; }
+.activity .state-open { color: var(--success); background: var(--surface); }
+.activity .state-merged { color: var(--on-primary-container); background: var(--primary-container); }
+.activity .state-closed { color: var(--on-secondary-container); background: var(--secondary-container); border-style: dashed; }
+.activity-item > a { flex: 1 1 60%; min-width: 0; }
+
+/* Projects carousel: horizontal scroll-snap row with arrow buttons. 4 cards on desktop, 2 then 1 on smaller screens. */
+.carousel { display: flex; align-items: stretch; gap: var(--sp-2); margin-block: var(--sp-5); }
+.carousel-track { position: relative; display: flex; gap: var(--sp-4); flex: 1; min-width: 0; margin: 0; padding: var(--sp-1); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sp-1); scroll-behavior: smooth; scrollbar-width: thin; }
+.carousel-track > li { scroll-snap-align: start; flex: 0 0 calc((100% - 3 * var(--sp-4)) / 4); display: flex; }
+.carousel-track > li > .card { flex: 1; }
+.carousel-btn { flex: none; align-self: center; }
+.carousel-btn[hidden] { display: none; }
+@media (max-width: 62rem) { .carousel-track > li { flex-basis: calc((100% - var(--sp-4)) / 2); } }
+@media (max-width: 40rem) { .carousel-track > li { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
+/* Reserved heights (no layout jump when live data replaces the saved data): one row of cards, and ten rows of the activity list when it has a second page. */
+.carousel-track { min-height: 26rem; }
+.activity.is-full { min-height: 46rem; }
+@media (max-width: 62rem) { .carousel-track { min-height: 22rem; } .activity.is-full { min-height: 46rem; } }
+@media (max-width: 40rem) { .carousel-track { min-height: 25rem; } .activity.is-full { min-height: 72rem; } }
+
+/* Activity pager: ten entries per page, up/down arrows and a live counter. */
+.pager-nav { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-4); }
+.pager-nav[hidden] { display: none; }
+.pager-counter { margin: 0; font-variant-numeric: tabular-nums; }
+.carousel-btn:disabled, .pager-btn:disabled { opacity: .45; cursor: not-allowed; }
+.activity.is-paging-next { animation: pager-next .3s var(--ease); }
+.activity.is-paging-prev { animation: pager-prev .3s var(--ease); }
+@keyframes pager-next { from { opacity: 0; transform: translateX(1.5rem); } }
+@keyframes pager-prev { from { opacity: 0; transform: translateX(-1.5rem); } }
 
 /* Contact and footer -------------------------------------------------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--sp-7); align-items: start; }
@@ -365,7 +399,7 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   }
   html, body { background: #fff; color: #000; }
   *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; backdrop-filter: none !important; }
-  .skip-link, .site-header, .back-to-top, .cta-row, .social-row, #contact-form, .toolbar, #cred-toggle, #cred-dialog, #projects, .site-footer { display: none !important; }
+  .skip-link, .site-header, .back-to-top, .cta-row, .social-row, #contact-form, .toolbar, #cred-toggle, #cred-dialog, .site-footer { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .hero, .section, .section.alt { background: none; padding-block: var(--sp-4); }
   .hero-grid, .contact-grid { display: block; }
@@ -384,6 +418,12 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   .hero-role { margin-bottom: var(--sp-2); }
   .activity li { display: block; }
   .activity li > * { display: block; }
+  /* Projects print in full: every card and every list entry, no arrows. */
+  .carousel { display: block; }
+  .carousel-track { display: block; overflow: visible; min-height: 0; }
+  .activity.is-full { min-height: 0; }
+  .carousel-btn, .pager-nav { display: none !important; }
+  .activity li[hidden] { display: block !important; }
   .card, li { break-inside: avoid; }
   .tags { break-inside: avoid; }
   main a { color: #0b3d91; text-decoration: underline; }

@@ -34,6 +34,7 @@ export function initNav() {
 
   // Active section via IntersectionObserver (no scroll listeners).
   const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+  if (!('IntersectionObserver' in window)) return; // without it the menu simply has no active-section marker
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;

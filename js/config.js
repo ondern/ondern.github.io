@@ -2,6 +2,11 @@
 export const GITHUB_USER = 'ondern';
 // Repositories hidden from the "Recent GitHub activity" list (display only; this does not change repository visibility).
 export const GITHUB_EXCLUDE = ['ondern.github.io', 'nuray-io-dev'];
+// Live feed: the Worker serves the GitHub data from KV (the browser never calls GitHub). MAX_ITEMS caps activity entries and cards.
+export const GITHUB_LIVE_URL = 'https://api.nuray.io/github/activity';
+export const MAX_ITEMS = 30;
+// Live data whose "updated" time is older than this (the sync has been failing for days) does not show the "Last updated" label.
+export const GITHUB_STALE_DAYS = 3;
 
 // Contact form: public values only. The Worker keeps every secret.
 const PRODUCTION_CONTACT_API_URL = 'https://api.nuray.io/contact';
