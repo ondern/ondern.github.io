@@ -81,7 +81,7 @@ main p { max-width: 50ch; } /* about 65-75 characters per line: ch is the width 
 /* Justified body paragraphs (owner request). Hyphenation uses the page language (lang attribute) and keeps word gaps even; the last line stays left-aligned.
    Narrow cards and .meta lines stay left-aligned, because justifying a column of about 30 characters opens large gaps. */
 :where(main p:not(.meta):not(.status)), .footer-notice, :where(.dialog p) { text-align: justify; text-justify: inter-word; hyphens: auto; }
-.lang-card p, .proj-card p { text-align: left; hyphens: manual; }
+.lang-card p { text-align: left; hyphens: manual; }
 .justify, .meta.justify, .lang-card p.justify { text-align: justify; text-justify: inter-word; hyphens: auto; }
 /* Duolingo note: desktop keeps its natural line length; tablet and mobile justify with controlled hyphenation. */
 .meta.justify[data-i18n="lang.note"] { max-width: none; text-align: left; hyphens: manual; }
@@ -93,8 +93,8 @@ p[data-i18n="contact.intro"], p[data-i18n="contact.privacy"], p.field-hint { tex
 /* About heading ("IT Support & Infrastructure ..."): desktop unchanged; tablet and mobile centre it with natural wrapping, no justify, and a font size that scales with the viewport. Same rules for tr/en/de. */
 @media (max-width: 62rem) { h3.justify[data-i18n="about.heading"] { text-align: center; text-justify: auto; hyphens: manual; max-width: none; margin-inline: auto; font-size: clamp(1.05rem, .85rem + 1.6vw, 1.5rem); line-height: 1.35; text-wrap: balance; overflow-wrap: break-word; word-break: normal; } }
 /* Pull requests and recent activity descriptions: desktop keeps its natural width; tablet and mobile justify with controlled hyphenation. */
-#pr-intro, #act-intro { max-width: none; }
-@media (max-width: 62rem) { #pr-intro, #act-intro { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
+#pr-intro { max-width: none; }
+@media (max-width: 62rem) { #pr-intro { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
 .card p { max-width: none; } /* paragraphs fill the card, so justified text lines up with both padding edges */
 #about .container > p, #experience .container > p, #credentials .reveal > p, #projects p.lead { max-width: none; }
 .timeline + .meta { margin-top: var(--sp-4); }
@@ -114,7 +114,7 @@ a, button, summary, input, select, textarea, [role="button"] { touch-action: man
 .lead { font-size: var(--fs-lead); color: var(--muted); }
 .meta { color: var(--muted); font-size: .95rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .875rem; font-weight: 700; color: var(--accent); }
-.sub-title { margin-top: var(--sp-7); }
+.sub-title { margin-top: var(--sp-5); }
 
 /* Header -------------------------------------------------------------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
@@ -206,7 +206,7 @@ textarea.control { resize: vertical; }
 .toolbar .field { margin-bottom: 0; }
 .grid > li { display: flex; }
 .grid > li > .card { flex: 1; }
-.cred-card, .proj-card { display: flex; flex-direction: column; gap: var(--sp-2); text-align: left; }
+.cred-card { display: flex; flex-direction: column; gap: var(--sp-2); text-align: left; }
 .cred-card { cursor: pointer; font: inherit; color: inherit; width: 100%; transition: transform .3s var(--ease), box-shadow .25s, border-color .2s; }
 .cred-card:hover { border-color: var(--border-strong); }
 @media (hover: hover) and (pointer: fine) { .cred-card:hover { transform: translateY(-3px); } }
@@ -218,9 +218,7 @@ textarea.control { resize: vertical; }
 .cred-card.has-icon > .tag { justify-self: start; margin-bottom: 0; }
 .cred-dialog-head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
 .cred-dialog-head h3 { margin: 0; min-width: 0; }
-.cred-card h3, .proj-card h3 { margin: 0; font-size: 1.05rem; }
-.proj-foot { margin-top: auto; padding-top: var(--sp-2); display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
-.proj-foot p { margin: 0; }
+.cred-card h3 { margin: 0; font-size: 1.05rem; }
 .dialog { max-width: min(36rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; width: 100%; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); color: var(--text); padding: var(--sp-5); box-shadow: var(--shadow); }
 .dialog[open] { animation: dialog-in .28s var(--ease); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
@@ -239,27 +237,16 @@ textarea.control { resize: vertical; }
 .activity .state-closed { color: var(--on-secondary-container); background: var(--secondary-container); border-style: dashed; }
 .activity-item > a { flex: 1 1 60%; min-width: 0; }
 
-/* Projects carousel: horizontal scroll-snap row with arrow buttons. 4 cards on desktop, 2 then 1 on smaller screens. */
-.carousel { display: flex; align-items: stretch; gap: var(--sp-2); margin-block: var(--sp-5); }
-.carousel-track { position: relative; display: flex; gap: var(--sp-4); flex: 1; min-width: 0; margin: 0; padding: var(--sp-1); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sp-1); scroll-behavior: smooth; scrollbar-width: thin; }
-.carousel-track > li { scroll-snap-align: start; flex: 0 0 calc((100% - 3 * var(--sp-4)) / 4); display: flex; }
-.carousel-track > li > .card { flex: 1; }
-.carousel-btn { flex: none; align-self: center; }
-.carousel-btn[hidden] { display: none; }
-@media (max-width: 62rem) { .carousel-track > li { flex-basis: calc((100% - var(--sp-4)) / 2); } }
-@media (max-width: 40rem) { .carousel-track > li { flex-basis: 100%; } }
-@media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
-/* Reserved heights (no layout jump when live data replaces the saved data): one row of cards, and ten rows of the activity list when it has a second page. */
-.carousel-track { min-height: 26rem; }
+/* Reserved height (no layout jump when live data replaces the saved data): ten rows of the activity list when it has a second page. */
 .activity.is-full { min-height: 46rem; }
-@media (max-width: 62rem) { .carousel-track { min-height: 22rem; } .activity.is-full { min-height: 46rem; } }
-@media (max-width: 40rem) { .carousel-track { min-height: 25rem; } .activity.is-full { min-height: 72rem; } }
+@media (max-width: 62rem) { .activity.is-full { min-height: 46rem; } }
+@media (max-width: 40rem) { .activity.is-full { min-height: 72rem; } }
 
 /* Activity pager: ten entries per page, left/right arrows and a live counter. */
 .pager-nav { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-4); }
 .pager-nav[hidden] { display: none; }
 .pager-counter { margin: 0; font-variant-numeric: tabular-nums; }
-.carousel-btn:disabled, .pager-btn:disabled { opacity: .45; cursor: not-allowed; }
+.pager-btn:disabled { opacity: .45; cursor: not-allowed; }
 .activity.is-paging-next { animation: pager-next .3s var(--ease); }
 .activity.is-paging-prev { animation: pager-prev .3s var(--ease); }
 @keyframes pager-next { from { opacity: 0; transform: translateX(1.5rem); } }
@@ -418,18 +405,16 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   .hero-role { margin-bottom: var(--sp-2); }
   .activity li { display: block; }
   .activity li > * { display: block; }
-  /* Projects print in full: every card and every list entry, no arrows. */
-  .carousel { display: block; }
-  .carousel-track { display: block; overflow: visible; min-height: 0; }
+  /* The pull request and issue list prints in full: every entry, no arrows. */
   .activity.is-full { min-height: 0; }
-  .carousel-btn, .pager-nav { display: none !important; }
+  .pager-nav { display: none !important; }
   .activity li[hidden] { display: block !important; }
   .card, li { break-inside: avoid; }
   .tags { break-inside: avoid; }
   main a { color: #0b3d91; text-decoration: underline; }
   /* Link addresses are not printed (they stay clickable in the PDF); the contact section prints its own addresses below. */
   h3.justify[data-i18n="about.heading"] { text-align: left !important; max-width: none; margin-inline: 0; }
-  .status, .cred-card .tag, a.provider-link::before, #act-list, #act-intro, #projects h3[data-i18n="act.title"], #projects p[data-i18n="act.profile"] { display: none !important; }
+  .status, .cred-card .tag, a.provider-link::before { display: none !important; }
   .channels a.icon-link { display: inline-flex; align-items: center; gap: .5rem; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: #000; }
   .channels a.icon-link::after { content: attr(href); font-size: 10pt; word-break: break-all; }
   .site-footer { border-top: 1px solid #999; padding-block: var(--sp-3); }
