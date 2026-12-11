@@ -143,7 +143,7 @@
   "skills.it.21": "Network Engineering",
   "cred.completed": "Completed",
   "cred.sort.featured": "Featured first",
-  "footer.notice": "This website serves as my personal online CV and portfolio. It does not offer user accounts or advertising services. To collect aggregated statistics, such as visitor numbers and geographic distribution by country, I use Cloudflare Web Analytics, a cookie-free analytics service. Visitors are not individually tracked.",
+  "footer.notice": "This website serves as my personal online CV and portfolio. It does not offer user account registration or advertising services. To collect aggregated statistics, such as visitor numbers and visitor distribution by country, Cloudflare Web Analytics, a cookie-free analytics service that does not track visitors individually, is used.",
   "footer.noticeContact": "Messages submitted through the contact form are processed using Cloudflare for bot protection and Resend and Zoho for email delivery. To protect your privacy, please do not include sensitive personal information in your messages.",
   "footer.notice2": "Your message and email address may be used solely to respond to your inquiry. They may be retained for as long as necessary for this purpose. To request the deletion of your data, please contact me through the contact form.",
   "footer.notice3": "Your language and theme preferences are stored in your browser. An unsent contact-form draft is stored only in the current browser tab and is deleted when the tab is closed, after 30 minutes, or when the message is sent.",
