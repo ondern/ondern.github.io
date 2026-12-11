@@ -255,7 +255,7 @@ textarea.control { resize: vertical; }
 @media (max-width: 62rem) { .carousel-track { min-height: 22rem; } .activity.is-full { min-height: 46rem; } }
 @media (max-width: 40rem) { .carousel-track { min-height: 25rem; } .activity.is-full { min-height: 72rem; } }
 
-/* Activity pager: ten entries per page, up/down arrows and a live counter. */
+/* Activity pager: ten entries per page, left/right arrows and a live counter. */
 .pager-nav { display: flex; align-items: center; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-4); }
 .pager-nav[hidden] { display: none; }
 .pager-counter { margin: 0; font-variant-numeric: tabular-nums; }
