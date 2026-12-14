@@ -104,7 +104,8 @@ function render() {
   toggle.textContent = state.showAll ? t('cred.showSelected') : t('cred.showAll', { n: state.items.length });
   grid.replaceChildren(...all.map((item) => {
     const btn = el('button', { type: 'button', className: 'card cred-card' });
-    btn.setAttribute('aria-label', t('cred.open', { name: item.title }));
+    // The visible text (type, title, issuer, dates) is the accessible name, so speech-input users can say what they see (WCAG 2.5.3); the popup is announced by aria-haspopup.
+    btn.setAttribute('aria-haspopup', 'dialog');
     const icon = iconFor(item, 72);
     if (icon) { btn.classList.add('has-icon'); btn.append(icon); }
     btn.append(el('span', { className: 'tag', textContent: t(`cred.type.${item.type}`) }),

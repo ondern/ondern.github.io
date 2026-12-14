@@ -418,6 +418,11 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   .hero-role { margin-bottom: var(--sp-2); }
   .activity li { display: block; }
   .activity li > * { display: block; }
+  /* Compact print entry: type, state and title share one line, the repository and date sit below (10 entries fit on one page). */
+  .activity li { padding-block: var(--sp-2); }
+  .activity li > .badge, .activity li > .state { display: inline-block; margin-right: .4em; vertical-align: baseline; }
+  .activity li > a { display: inline; }
+  .profile-note { margin-top: var(--sp-2); } /* no pager arrows in print: the note stays with the list */
   /* The pull request and issue list prints in full: every entry, no arrows. */
   .activity.is-full { min-height: 0; }
   .pager-nav { display: none !important; }
