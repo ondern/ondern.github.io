@@ -87,7 +87,7 @@ main p { max-width: 50ch; } /* about 65-75 characters per line: ch is the width 
 .meta.justify[data-i18n="lang.note"] { max-width: none; text-align: left; hyphens: manual; }
 @media (max-width: 62rem) { .meta.justify[data-i18n="lang.note"] { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; } }
 /* The contact column (intro, privacy banner, e-mail hint) is narrow on every screen size, including iPad landscape and small desktop windows, where justify opened wide word gaps and split "E-posta"; it stays left-aligned at all widths. */
-p[data-i18n="contact.intro"], p[data-i18n="contact.privacy"], p.field-hint { text-align: left; }
+p[data-i18n="contact.intro"], p[data-i18n="contact.privacy"], p[data-i18n="contact.privacy2"], p.field-hint { text-align: left; }
 /* Short one- to three-line blocks (experience/education intros, footer attribution): justify opens wide word gaps on narrow screens (iPhone SE and similar), so tablet and mobile keep them left-aligned with natural wrapping; desktop is unchanged. */
 @media (max-width: 62rem) { p[data-i18n="exp.intro"], p[data-i18n="edu.intro"], p.meta.justify[data-i18n="footer.attribution"] { text-align: left; hyphens: manual; overflow-wrap: break-word; } }
 /* About heading ("IT Support & Infrastructure ..."): desktop unchanged; tablet and mobile centre it with natural wrapping, no justify, and a font size that scales with the viewport. Same rules for tr/en/de. */
@@ -261,6 +261,8 @@ textarea.control { resize: vertical; }
 .icon-link:active { border-radius: 12px; }
 .icon-link:focus-visible { border-radius: 50%; }
 #form-privacy { font-size: .875rem; font-weight: 400; line-height: 1.5; padding: var(--sp-3) var(--sp-4); } /* quiet privacy note, like the small "Based on my public Credly profile" line */
+#form-privacy p { margin: 0; }
+#form-privacy p + p { margin-top: var(--sp-2); } /* two paragraphs: the D1 backup disclosure, then the request not to share sensitive data */
 .banner { max-width: none; padding: var(--sp-4); margin: 0 0 var(--sp-4); border: 0; border-left: 4px solid var(--accent); border-radius: var(--r-sm); background: var(--primary-container); color: var(--on-primary-container); }
 .form-fields { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .form-fields .cta-row { margin-block: var(--sp-2) 0; }
