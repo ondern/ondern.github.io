@@ -422,6 +422,9 @@ a.provider-link[data-provider="github"]::before { background-image: url("../asse
   .activity.is-full { min-height: 0; }
   .pager-nav { display: none !important; }
   .activity li[hidden] { display: block !important; }
+  /* Print only: the newest 8 release cards and the first 10 pull request / issue entries (the screen shows up to 12 cards and pages of 10). */
+  #rel-list > li:nth-child(n+9) { display: none !important; }
+  #pr-list > li:nth-child(n+11) { display: none !important; }
   .card, li { break-inside: avoid; }
   .tags { break-inside: avoid; }
   main a { color: #0b3d91; text-decoration: underline; }

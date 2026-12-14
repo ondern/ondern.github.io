@@ -17,7 +17,7 @@ const PROVIDER_LINKS = {
   Resend: 'https://resend.com/',
   Zoho: 'https://www.zoho.com',
   'GitHub Pages': 'https://pages.github.com/',
-  GitHub: 'https://github.com/',
+  GitHub: 'https://github.com/ondern',
 };
 const PROVIDER_RE = new RegExp('\\b(' + Object.keys(PROVIDER_LINKS).join('|') + ')\\b', 'g');
 
