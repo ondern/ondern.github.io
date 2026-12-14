@@ -63,7 +63,7 @@
   "cred.profileLink": "Credly ve LinkedIn profillerime dayanır.",
   "proj.title": "Projeler",
   "proj.intro": "GitHub'da başka yazarların açık kaynak projelerine katkılarım. Projelerin kendisi bu yazarlara aittir.",
-  "proj.allRepos": "Tüm depolar için GitHub profilim",
+  "proj.basedOn": "GitHub profilime dayanır.",
   "proj.updated": "Son güncelleme: {date}",
   "contact.title": "İletişim",
   "contact.intro": "Benimle iletişime geçmek için formu kullanabilir veya profillerimi ziyaret edebilirsiniz.",

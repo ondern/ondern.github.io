@@ -63,7 +63,7 @@
   "cred.profileLink": "Basierend auf meinen Credly- und LinkedIn-Profilen.",
   "proj.title": "Projekte",
   "proj.intro": "Meine Beiträge zu Open-Source-Projekten anderer Autoren auf GitHub. Die Projekte selbst gehören diesen Autoren.",
-  "proj.allRepos": "Alle Repositories in meinem GitHub-Profil",
+  "proj.basedOn": "Basierend auf meinem GitHub-Profil.",
   "proj.updated": "Aktualisiert am {date}",
   "contact.title": "Kontakt",
   "contact.intro": "Für eine Kontaktaufnahme können Sie das Formular nutzen oder meine Profile besuchen.",
