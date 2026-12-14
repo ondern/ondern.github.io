@@ -81,7 +81,15 @@ main p { max-width: 50ch; } /* about 65-75 characters per line: ch is the width 
 /* Justified body paragraphs (owner request). Hyphenation uses the page language (lang attribute) and keeps word gaps even; the last line stays left-aligned.
    Narrow cards and .meta lines stay left-aligned, because justifying a column of about 30 characters opens large gaps. */
 :where(main p:not(.meta):not(.status)), .footer-notice, :where(.dialog p) { text-align: justify; text-justify: inter-word; hyphens: auto; }
-.lang-card p { text-align: left; hyphens: manual; }
+.lang-card p, .rel-card p { text-align: left; hyphens: manual; }
+.rel-card { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; overflow-wrap: anywhere; } /* names and notes come from other projects: a long word must not stretch the card */
+.rel-card h4 { margin: 0; font-size: 1.05rem; }
+.rel-card .rel-note { font-size: .9375rem; line-height: 1.5; }
+.rel-card p { margin: 0; }
+.rel-card .tag { margin-bottom: 0; }
+.rel-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rel-card .rel-date { margin-top: auto; padding-top: var(--sp-2); } /* the release date sits at the bottom of every card */
+#rel-intro { max-width: none; }
 .justify, .meta.justify, .lang-card p.justify { text-align: justify; text-justify: inter-word; hyphens: auto; }
 /* Duolingo note: desktop keeps its natural line length; tablet and mobile justify with controlled hyphenation. */
 .meta.justify[data-i18n="lang.note"] { max-width: none; text-align: left; hyphens: manual; }

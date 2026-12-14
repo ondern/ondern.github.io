@@ -1,4 +1,4 @@
-import { GITHUB_USER, GITHUB_EXCLUDE, GITHUB_LIVE_URL, MAX_ITEMS, GITHUB_STALE_DAYS } from './config.js';
+import { GITHUB_USER, GITHUB_EXCLUDE, GITHUB_LIVE_URL, MAX_ITEMS, MAX_RELEASES, GITHUB_STALE_DAYS } from './config.js';
 import { t } from './i18n.js';
 import { formatDate } from './ui.js';
 
@@ -36,6 +36,25 @@ function activityItem(a) {
     node('span', { className: 'meta', textContent: [`${a.repo}#${a.number}`, a.updatedAt ? t('proj.updated', { date: formatDate(a.updatedAt) }) : null].filter(Boolean).join(' \u00b7 ') }));
 }
 
+// Releases whose notes name the owner (built by the Worker from other people's release notes, so every field is checked again here and shown as plain text).
+const isRelease = (r) => r && typeof r.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(r.repo) && isGithubUrl(r.url) && typeof r.publishedAt === 'string' && r.publishedAt >= ACTIVITY_SINCE
+  && typeof r.name === 'string' && r.name.length > 0 && r.name.length <= 100 && (typeof r.excerpt === 'string' ? r.excerpt.length <= 200 : r.excerpt === undefined);
+
+function releaseItem(r) {
+  // A break opportunity after the slash, so a long owner/name wraps there and not in the middle of a word.
+  const [owner, name] = r.repo.split('/');
+  const card = node('article', { className: 'card rel-card' }, node('p', { className: 'meta rel-repo' }, document.createTextNode(owner + '/'), document.createElement('wbr'), document.createTextNode(name)));
+  // The repository name is read out by screen readers only after the link text, so each card's link has a distinct name.
+  card.append(node('h4', {}, node('a', { href: r.url, target: '_blank', rel: 'noopener' }, document.createTextNode(r.name),
+    node('span', { className: 'visually-hidden', textContent: ` (${r.repo})` }))));
+  const tags = [r.first === true ? t('rel.first') : null, r.prerelease === true ? t('rel.pre') : null].filter(Boolean);
+  if (tags.length) card.append(node('div', { className: 'rel-tags' }, ...tags.map((x) => node('span', { className: 'tag', textContent: x }))));
+  if (r.excerpt) card.append(node('p', { className: 'rel-note', textContent: r.excerpt }));
+  card.append(node('p', { className: 'meta rel-date', textContent: t('rel.date', { date: formatDate(r.publishedAt) }) }));
+  return node('li', {}, card);
+}
+const sortReleases = (list) => list.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, MAX_RELEASES);
+
 const STATE_RANK = { open: 0, queued: 1, draft: 2, merged: 3, closed: 4 };
 // Open first, then queued, draft, merged and closed; newest created first within a group. Then the shared cap.
 const sortActivity = (list) => list.sort((a, b) => (STATE_RANK[a.state] - STATE_RANK[b.state]) || b.createdAt.localeCompare(a.createdAt)).slice(0, MAX_ITEMS);
@@ -44,12 +63,15 @@ function normalize(data) {
   const hidden = new Set(GITHUB_EXCLUDE.map((n) => n.toLowerCase()));
   const activity = (Array.isArray(data.activity) ? data.activity : [])
     .filter((a) => isActivity(a) && a.repo.split('/')[0].toLowerCase() !== GITHUB_USER.toLowerCase() && !hidden.has(a.repo.split('/')[1].toLowerCase()));
-  return sortActivity(activity);
+  const releases = (Array.isArray(data.releases) ? data.releases : [])
+    .filter((r) => isRelease(r) && r.repo.split('/')[0].toLowerCase() !== GITHUB_USER.toLowerCase() && !hidden.has(r.repo.split('/')[1].toLowerCase()));
+  return { activity: sortActivity(activity), releases: sortReleases(releases) };
 }
 const time = (iso) => (typeof iso === 'string' ? Date.parse(iso) : NaN);
 export async function initGithub() {
   if (!$('pr-list')) return;
   let activity = [];
+  let releases = [];
   // stamp: time of the data in use (ISO); shown: the date the label displays.
   let stamp = '';
   let shown = '';
@@ -58,11 +80,13 @@ export async function initGithub() {
     const res = await fetch('/data/projects.json');
     if (res.ok) {
       const data = await res.json();
-      activity = normalize(data);
+      ({ activity, releases } = normalize(data));
       if (time(data.updated) > 0) { stamp = data.updated; shown = data.updated; }
     }
   } catch (e) { /* treated as no entries */ }
   const wrap = $('pr-wrap');
+  const relWrap = $('rel-wrap');
+  const relList = $('rel-list');
   const list = $('pr-list');
   const pager = $('pr-pager');
   const pPrev = $('pr-prev');
@@ -93,7 +117,7 @@ export async function initGithub() {
 
   // force: rebuild even when the data is unchanged (language change). A data update keeps the page.
   const render = (force = true) => {
-    const next = JSON.stringify(activity);
+    const next = JSON.stringify([activity, releases]);
     const changed = force || next !== signature;
     signature = next;
     const label = $('gh-updated');
@@ -101,7 +125,12 @@ export async function initGithub() {
     if (!changed) return;
     // A data update must not move keyboard focus: remember the focused link and focus its twin afterwards.
     const active = document.activeElement;
-    const focusHref = !force && active?.tagName === 'A' && list?.contains(active) ? active.href : null;
+    const box = [list, relList].find((c) => c && c.contains(active));
+    const focusHref = !force && active?.tagName === 'A' && box ? { href: active.href, id: box.id } : null;
+    if (relWrap && relList) {
+      relWrap.hidden = !releases.length;
+      relList.replaceChildren(...releases.map(releaseItem));
+    }
     if (wrap) {
       wrap.hidden = !activity.length;
       $('pr-intro').textContent = t('pr.intro');
@@ -113,7 +142,7 @@ export async function initGithub() {
       renderPage(0);
     }
     if (focusHref) {
-      const again = [...list.querySelectorAll('a')].find((a) => a.href === focusHref && !a.closest('[hidden]'));
+      const again = [...$(focusHref.id).querySelectorAll('a')].find((a) => a.href === focusHref.href && !a.closest('[hidden]'));
       if (again) again.focus({ preventScroll: true });
     }
     // A focused pager arrow that became disabled hands its focus to the other arrow instead of dropping it.
@@ -137,7 +166,9 @@ export async function initGithub() {
       if (!data || !Array.isArray(data.activity) || !data.activity.length) return;
       const when = time(data.updated);
       if (!(when > 0) || (stamp && !(when > time(stamp)))) return;
-      activity = normalize(data);
+      const fresh = normalize(data);
+      activity = fresh.activity;
+      if (Array.isArray(data.releases)) releases = fresh.releases; // an older feed without releases keeps the saved ones
       stamp = data.updated;
       shown = Date.now() - when > GITHUB_STALE_DAYS * 86400000 ? '' : data.updated;
       render(false);
