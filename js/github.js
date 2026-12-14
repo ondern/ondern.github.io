@@ -17,17 +17,17 @@ function node(tag, props = {}, ...kids) {
 const isGithubUrl = (u) => typeof u === 'string' && u.startsWith('https://github.com/');
 
 // Only well-formed entries with github.com links are shown:
-// created on or after 2026-01-01, pull requests when open, merged or closed, issues when open or closed.
+// created on or after 2026-01-01, pull requests when open, queued (merge queue), draft, merged or closed, issues when open or closed.
 const ACTIVITY_SINCE = '2026-01-01';
 const isActivity = (a) => a && (a.type === 'pr' || a.type === 'issue')
   && /^[\w.-]+\/[\w.-]+$/.test(a.repo) && Number.isInteger(a.number) && typeof a.title === 'string'
   && isGithubUrl(a.url) && typeof a.createdAt === 'string' && a.createdAt >= ACTIVITY_SINCE
-  && (a.type === 'pr' ? ['open', 'merged', 'closed'].includes(a.state) : ['open', 'closed'].includes(a.state));
+  && (a.type === 'pr' ? ['open', 'queued', 'draft', 'merged', 'closed'].includes(a.state) : ['open', 'closed'].includes(a.state));
 
 function activityItem(a) {
   const typeLabel = t(a.type === 'pr' ? 'act.type.pr' : 'act.type.issue');
   const stateKey = a.type === 'pr'
-    ? (a.state === 'open' ? 'pr.open' : a.state === 'merged' ? 'pr.merged' : 'issue.closed')
+    ? ({ open: 'pr.open', queued: 'pr.queued', draft: 'pr.draft', merged: 'pr.merged' }[a.state] || 'issue.closed')
     : (a.state === 'open' ? 'issue.open' : 'issue.closed');
   return node('li', { className: `activity-item type-${a.type}` },
     node('span', { className: `badge badge-${a.type}`, textContent: typeLabel }),
@@ -36,8 +36,8 @@ function activityItem(a) {
     node('span', { className: 'meta', textContent: [`${a.repo}#${a.number}`, a.updatedAt ? t('proj.updated', { date: formatDate(a.updatedAt) }) : null].filter(Boolean).join(' \u00b7 ') }));
 }
 
-const STATE_RANK = { open: 0, merged: 1, closed: 2 };
-// Open first, then merged, then closed; newest created first within a group. Then the shared cap.
+const STATE_RANK = { open: 0, queued: 1, draft: 2, merged: 3, closed: 4 };
+// Open first, then queued, draft, merged and closed; newest created first within a group. Then the shared cap.
 const sortActivity = (list) => list.sort((a, b) => (STATE_RANK[a.state] - STATE_RANK[b.state]) || b.createdAt.localeCompare(a.createdAt)).slice(0, MAX_ITEMS);
 // Applies the same validators, exclusion, order and cap to saved and live data.
 function normalize(data) {

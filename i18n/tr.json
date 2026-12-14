@@ -192,6 +192,8 @@
   "gh.updated": "Son güncelleme: {date}",
   "pr.open": "Açık",
   "pr.merged": "Birleştirildi",
+  "pr.queued": "Kuyrukta",
+  "pr.draft": "Taslak",
   "pr.pagePrev": "Önceki kayıtları göster",
   "pr.pageNext": "Sonraki kayıtları göster",
   "pr.counter": "{from}\u2013{to} / {total}",

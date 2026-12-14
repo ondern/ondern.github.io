@@ -192,6 +192,8 @@
   "gh.updated": "Zuletzt aktualisiert: {date}",
   "pr.open": "Offen",
   "pr.merged": "Zusammengeführt",
+  "pr.queued": "In Warteschlange",
+  "pr.draft": "Entwurf",
   "pr.pagePrev": "Vorherige Einträge anzeigen",
   "pr.pageNext": "Nächste Einträge anzeigen",
   "pr.counter": "{from}\u2013{to} / {total}",

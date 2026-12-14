@@ -233,6 +233,8 @@ textarea.control { resize: vertical; }
 /* Status tag (Open, Merged, Closed): the colour pairs are checked by test:contrast; the word itself always carries the meaning. */
 .activity .state { flex: none; align-self: center; font-size: .8125rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; border: 1px solid currentColor; }
 .activity .state-open { color: var(--success); background: var(--surface); }
+.activity .state-queued { color: var(--warning); background: var(--surface); }
+.activity .state-draft { color: var(--muted); background: var(--surface); border-style: dotted; }
 .activity .state-merged { color: var(--on-primary-container); background: var(--primary-container); }
 .activity .state-closed { color: var(--on-secondary-container); background: var(--secondary-container); border-style: dashed; }
 .activity-item > a { flex: 1 1 60%; min-width: 0; }
