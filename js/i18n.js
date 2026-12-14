@@ -12,6 +12,7 @@ export const getLang = () => current;
 const PROVIDER_LINKS = {
   Duolingo: 'https://www.duolingo.com/profile/nryndr?via=share_profile_qr',
   'Cloudflare Web Analytics': 'https://www.cloudflare.com/web-analytics/',
+  'Cloudflare D1 Time Travel': 'https://developers.cloudflare.com/d1/reference/time-travel/',
   Cloudflare: 'https://www.cloudflare.com/',
   Resend: 'https://resend.com/',
   Zoho: 'https://www.zoho.com',
