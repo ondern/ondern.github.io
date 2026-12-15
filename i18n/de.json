@@ -140,7 +140,7 @@
   "footer.noticeContact2": "Bitte geben Sie zum Schutz Ihrer Privatsphäre keine sensiblen personenbezogenen Daten in Ihren Nachrichten an.",
   "footer.notice2": "Ihre Nachricht und Ihre E-\u2060Mail-Adresse dürfen ausschließlich zur Beantwortung Ihrer Anfrage verwendet werden. Sie können so lange gespeichert werden, wie es für diesen Zweck erforderlich ist. Wenn Sie die Löschung Ihrer Daten beantragen möchten, kontaktieren Sie mich bitte über das Kontaktformular.",
   "footer.notice3": "Ihre Sprach- und Designeinstellungen werden in Ihrem Browser gespeichert. Ein nicht gesendeter Entwurf des Kontaktformulars wird nur im aktuell geöffneten Browser-Tab gespeichert und beim Schließen des Tabs, nach 30 Minuten oder nach dem Absenden der Nachricht gelöscht.",
-  "footer.notice4": "Die Website wird auf GitHub Pages gehostet. Im Rahmen des Hosting-Dienstes können technische Anfragedaten verarbeitet werden. Externe Links führen zu den Websites der jeweiligen Anbieter.",
+  "footer.notice4": "Die Website wird auf GitHub Pages gehostet. Im Rahmen des Hosting-Dienstes können technische Anfragedaten verarbeitet werden. Externe Links führen zu den Websites der jeweiligen Anbieter. Technische Sicherungskopien in Cloudflare D1 Time Travel können bis zu 7 Tage lang aufbewahrt werden. Diese Funktion kann nicht deaktiviert werden.",
   "lang.tr.name": "Türkisch",
   "lang.en.name": "Englisch",
   "lang.de.name": "Deutsch",
