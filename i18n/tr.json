@@ -140,7 +140,7 @@
   "footer.noticeContact2": "Gizliliğinizin korunması için lütfen iletişim formu üzerinden hassas kişisel bilgilerinizi paylaşmayın.",
   "footer.notice2": "Mesajınız ve e-\u2060posta adresiniz yalnızca talebinize yanıt vermek amacıyla kullanılabilir. Bu amaç için gerekli olduğu sürece saklanabilir. Verilerinizin silinmesini talep etmek için iletişim formu üzerinden benimle iletişime geçebilirsiniz.",
   "footer.notice3": "Dil ve tema tercihleriniz tarayıcınızda saklanır. Gönderilmemiş iletişim formu taslağı yalnızca açık olan tarayıcı sekmesinde tutulur; sekme kapatıldığında, 30 dakika sonra veya mesaj gönderildiğinde silinir.",
-  "footer.notice4": "Site GitHub Pages üzerinde barındırılmaktadır. Barındırma hizmeti kapsamında teknik istek verileri işlenebilir. Harici bağlantılar, ilgili hizmet sağlayıcıların kendi web sitelerine yönlendirir. Cloudflare D1 Time Travel içindeki teknik yedekleme kopyaları en fazla 7 gün saklanabilir. Bu özellik kapatılamamaktadır.",
+  "footer.notice4": "Site GitHub Pages üzerinde barındırılmaktadır. Bu hizmet kapsamında, siteye yapılan bağlantı istekleriyle ilgili bazı teknik bilgiler işlenebilir. Sitedeki harici bağlantılara tıkladığınızda, ilgili hizmet sağlayıcıların web sitelerine yönlendirilirsiniz. Bu sitelerin kendi gizlilik uygulamaları geçerlidir. Verilerin korunması ve olası sorunlarda geri yükleme yapılabilmesi amacıyla, Cloudflare D1 Time Travel özelliği kapsamında teknik yedek kopyalar tutulabilir. Bu kopyalar en fazla 7 gün saklanır. Bu yedekleme özelliği kapatılamamaktadır.",
   "lang.tr.name": "Türkçe",
   "lang.en.name": "İngilizce",
   "lang.de.name": "Almanca",
